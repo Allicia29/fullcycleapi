@@ -1,0 +1,28 @@
+function processarDadosJSON(dados) {
+  let objetoProcessado;
+
+  try {
+    // 1. O código suscetível a erro: JSON.parse() pode falhar se a string for inválida.
+    objetoProcessado = JSON.parse(dados); 
+    
+    console.log("Sucesso: Dados JSON processados.");
+    // Aqui continuaria a lógica com o objetoProcessado
+    
+  } catch (erro) {
+    // 2. Se a análise falhar, o erro é capturado aqui.
+    console.error("ERRO ao processar o JSON!");
+    console.error("Detalhes do erro:", erro.message); // Exibe a descrição do problema
+    
+    // Podemos atribuir um valor padrão ou registrar a falha
+    objetoProcessado = {}; 
+    
+  } finally {
+    // 3. Este bloco sempre será executado no final.
+    console.log("Fim da tentativa de processamento.");
+  }
+
+  return objetoProcessado;
+}
+
+// Caso de erro (string JSON inválida)
+processarDadosJSON("{ nome: 'Ana', idade: 30 }");
